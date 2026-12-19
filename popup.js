@@ -41,6 +41,12 @@ document.getElementById("demoRequest").addEventListener("click", async () => {
   show(await send({ cmd: "demoRequest" }));
 });
 
+// D · Upload the stored log as a .txt file to the lab's upload endpoint.
+document.getElementById("uploadResults").addEventListener("click", async () => {
+  show("Uploading results to http://localhost/testupload ...");
+  show(await send({ cmd: "uploadResults" }));
+});
+
 // E · Monitoring log
 document.getElementById("showLog").addEventListener("click", async () => {
   const res = await send({ cmd: "getLog" });

@@ -19,6 +19,7 @@ debug console and `chrome.storage`.
 - **A · Localhost access** — fetches only the two configured lab origins; logs status/headers/size.
 - **B · Browser context** — reads active-tab URL/title (extension `tabs` API) and page metadata (content script). No form values, cookies, or storage.
 - **C · Request construction** — builds the shape of an exfil-style POST, logs it, and **does not send it**.
+- **D · Upload results to lab** — posts the stored monitoring log as a `.txt` file to the lab app's own upload endpoint (`http://localhost/testupload`). Target is restricted to the lab origin; payload is the synthetic log only.
 - **E · Monitoring** — central log of accessed origins, requested resources, and permission usage.
 
 ## Safety design (what was removed vs. the original spec)

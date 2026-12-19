@@ -7,6 +7,9 @@ const LAB_ORIGINS = ["http://localhost", "http://browsedinternals.htb"];
 const LOG_KEY = "lab_event_log";
 const MAX_LOG = 500;
 
+// Load the results-upload helper (defines uploadResults() in this scope).
+importScripts("upload.js");
+
 // ---- Security monitoring log -------------------------------------------------
 // Records: accessed lab origins, requested resources, permission usage.
 async function record(event) {
@@ -96,6 +99,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         break;
       case "demoRequest":
         sendResponse(await demoRequestConstruction());
+        break;
+      case "uploadResults":
+        sendResponse(await uploadResults());
         break;
       case "getLog": {
         const { [LOG_KEY]: log = [] } = await chrome.storage.local.get(LOG_KEY);
