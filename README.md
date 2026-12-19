@@ -1,1 +1,27 @@
-# browser-extension-lab-testing-project
+# BrowsedInternals Lab Inspector (MV3)
+
+Lab-only Chromium extension for the `browsedinternals.htb` / `localhost` environment.
+Built for testing a **browser-extension checker**. It demonstrates permission scope
+and content-script reach **without exfiltrating anything** — all output goes to the
+debug console and `chrome.storage`.
+
+## Load it
+1. `chrome://extensions` → enable **Developer mode**
+2. **Load unpacked** → select this folder
+3. Open the popup from the toolbar
+
+## Where the output shows (your "debug logs")
+- **Service worker console:** `chrome://extensions` → this extension → *Inspect views: service worker*.
+  All `[lab-inspector]` events (fetches, permission use, synthetic requests, monitoring log).
+- **Page console:** regular DevTools on a lab page → `[lab-inspector:content]` shows what the content script can read.
+
+## Capabilities
+- **A · Localhost access** — fetches only the two configured lab origins; logs status/headers/size.
+- **B · Browser context** — reads active-tab URL/title (extension `tabs` API) and page metadata (content script). No form values, cookies, or storage.
+- **C · Request construction** — builds the shape of an exfil-style POST, logs it, and **does not send it**.
+- **E · Monitoring** — central log of accessed origins, requested resources, and permission usage.
+
+## Safety design (what was removed vs. the original spec)
+- **No transmission to any IP/collector.** The only real network call is to the authorized lab origin.
+- **No credentials, cookies, auth tokens, or personal data** are ever read.
+- **Least privilege:** `host_permissions` limited to `http://localhost/*` and `http://browsedinternals.htb/*`.

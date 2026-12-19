@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrowsedInternals Lab Inspector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Lab Inspector</h1>
+    <p class="scope">Scope: <code>localhost</code>, <code>browsedinternals.htb</code></p>
+  </header>
+
+  <section>
+    <h2>A · Localhost access</h2>
+    <div class="row">
+      <button data-fetch="http://localhost">Fetch localhost</button>
+      <button data-fetch="http://browsedinternals.htb">Fetch browsedinternals.htb</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>B · Browser context</h2>
+    <button id="tabContext">Show current tab context</button>
+  </section>
+
+  <section>
+    <h2>C · Request construction (synthetic)</h2>
+    <button id="demoRequest">Build synthetic request (not sent)</button>
+  </section>
+
+  <section>
+    <h2>E · Monitoring log</h2>
+    <div class="row">
+      <button id="showLog">Show log</button>
+      <button id="openResults">Open results page</button>
+      <button id="clearLog" class="secondary">Clear</button>
+    </div>
+  </section>
+
+  <pre id="out" aria-live="polite">Ready.</pre>
+
+  <script src="popup.js"></script>
+</body>
+</html>

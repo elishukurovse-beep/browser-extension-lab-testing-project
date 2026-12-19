@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "BrowsedInternals Lab Inspector",
+  "version": "1.0.0",
+  "description": "Lab-only MV3 extension that demonstrates host-permission scope, content-script context, and request construction. Logs to debug console only. No data leaves the host.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "http://localhost/*",
+    "http://browsedinternals.htb/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://browsedinternals.htb/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_title": "BrowsedInternals Lab Inspector",
+    "default_popup": "popup.html"
+  }
+}
