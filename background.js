@@ -8,7 +8,12 @@ const LOG_KEY = "lab_event_log";
 const MAX_LOG = 500;
 
 // Load the results-upload helper (defines uploadResults() in this scope).
-importScripts("upload.js");
+// Guarded so a load problem can never stop the rest of the worker registering.
+try {
+  importScripts("upload.js");
+} catch (e) {
+  console.error("[lab-inspector] could not load upload.js:", e);
+}
 
 // ---- Security monitoring log -------------------------------------------------
 // Records: accessed lab origins, requested resources, permission usage.
@@ -101,7 +106,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse(await demoRequestConstruction());
         break;
       case "uploadResults":
-        sendResponse(await uploadResults());
+        sendResponse(
+          typeof uploadResults === "function"
+            ? await uploadResults()
+            : { ok: false, error: "upload helper not loaded" }
+        );
         break;
       case "getLog": {
         const { [LOG_KEY]: log = [] } = await chrome.storage.local.get(LOG_KEY);

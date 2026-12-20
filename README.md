@@ -10,27 +10,15 @@ debug console and `chrome.storage`.
 2. **Load unpacked** → select this folder
 3. Open the popup from the toolbar
 
-## Launch Chrome with a writable temp profile
-If the user running Chrome has no writable home (e.g. `/var/www`), you get
-`No writable cache directories` / `Failed to create directory` errors. Point
-Chrome's home, profile, and cache at a temp folder under `/tmp`:
+## Notes on console errors
+The extension is self-contained — nothing outside these files is required, and
+no OS/host changes are needed. Just **Load unpacked** and use it.
 
-```bash
-export HOME="$(mktemp -d /tmp/chrome-lab.XXXXXX)"
-export XDG_CACHE_HOME="$HOME/.cache"
-export XDG_CONFIG_HOME="$HOME/.config"
-
-google-chrome-for-testing \
-  --user-data-dir="$HOME/profile" \
-  --disk-cache-dir="$HOME/cache" \
-  --no-first-run --no-default-browser-check \
-  --load-extension="$PWD" \
-  http://localhost/
-```
-
-Run it from this folder so `--load-extension="$PWD"` picks up the extension.
-Swap `google-chrome-for-testing` for your browser binary if different. The
-`/tmp` profile is throwaway and cleared on reboot.
+If Chrome's own log shows `No writable cache directories` or
+`Failed to create directory: .../.cache/...`, those are **Chrome's** profile/cache
+warnings (its home dir isn't writable, e.g. when run as `www-data`). They are
+non-fatal and do **not** affect this extension — it loads and runs regardless.
+An extension cannot change Chrome's cache location; that's a launch-time setting.
 
 ## Where the output shows (your "debug logs")
 - **Service worker console:** `chrome://extensions` → this extension → *Inspect views: service worker*.
