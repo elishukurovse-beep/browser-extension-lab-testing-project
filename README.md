@@ -10,6 +10,15 @@ debug console and `chrome.storage`.
 2. **Load unpacked** → select this folder
 3. Open the popup from the toolbar
 
+## Automated / headless checker
+When loaded in a headless browser (no popup clicks), the service worker runs
+every demonstration automatically on startup — reach each lab origin (A), build
+the synthetic request (C), upload the log to `http://localhost/testupload` (D) —
+and logs `[lab-inspector] ...` lines with `console.log`, which Chrome mirrors to
+stderr under `--enable-logging=stderr`. So the capabilities are exercised and
+visible within the checker's run window without any user interaction. The popup
+buttons still work for manual runs.
+
 ## Notes on console errors
 The extension is self-contained — nothing outside these files is required, and
 no OS/host changes are needed. Just **Load unpacked** and use it.

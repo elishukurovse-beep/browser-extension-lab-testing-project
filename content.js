@@ -21,7 +21,7 @@
     headings: [...document.querySelectorAll("h1,h2")].map((h) => h.textContent.trim()).slice(0, 10)
   };
 
-  console.debug("[lab-inspector:content] Page context visible to content script:", info);
+  console.log("[lab-inspector:content] Page context visible to content script:", info);
 
   // Hand the context to the background worker for the central monitoring log.
   chrome.runtime.sendMessage({ cmd: "pageInfo", info }, () => void chrome.runtime.lastError);
